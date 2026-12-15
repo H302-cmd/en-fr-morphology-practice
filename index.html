@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MORPHÉ 是一款面向英语专业与二外法语学习者的双语词形练习工具：英语词性转换、法语直陈式现在时变位，支持随机组卷、即时判分、错题本与自定义词库。">
+  <meta name="theme-color" content="#f4efe3">
+  <title>MORPHÉ · 英法双语词形练习室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171716'/%3E%3Ctext x='29' y='45' font-family='Helvetica,Arial,sans-serif' font-size='36' font-weight='900' fill='%23f7f1e5' text-anchor='middle'%3EM%3C/text%3E%3Ccircle cx='48' cy='45' r='5' fill='%23ee4b2b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/banks.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-mode="en">
+  <a class="skip-link" href="#app">跳到练习台</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="MORPHÉ 首页">
+        <span class="brand-mark" aria-hidden="true">M<i></i></span>
+        <span class="brand-copy">
+          <strong>MORPH<span>É</span></strong>
+          <small>英法词形练习室</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-link is-active" data-nav="home" aria-current="page">练习台</button>
+        <button type="button" class="nav-link" data-nav="wrong">错题本 <span class="nav-count" id="navWrongCount">0</span></button>
+      </nav>
+
+      <div class="header-side">
+        <span class="local-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1 .5 9H7Z"/><path d="M12 11v6m0 0 2.2-2.2M12 17l-2.2-2.2"/></svg>
+          本地记录
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="storage-warning" id="storageWarning" hidden>
+    <strong>本地存储不可用</strong>
+    <span>当前浏览器禁用了存储功能，错题本与练习统计只在本次页面会话中保留，关闭页面后会清除。</span>
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">MORPHÉ <i>/</i> 英法词形练习室</span>
+      <span class="footer-meta">无需登录 · 无需联网 · 所有记录只保存在此浏览器</span>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">此练习系统需要启用 JavaScript 才能生成题目、即时判分并保存错题。</div>
+  </noscript>
+</body>
+</html>
